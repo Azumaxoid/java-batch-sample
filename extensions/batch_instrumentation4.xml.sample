@@ -4,7 +4,7 @@
   <!-- transactionStartPoint="true" をつけると、このメソッドからトランザクション開始 -->
     <pointcut transactionStartPoint="true" ignoreTransaction="false">
       <nameTransaction/>
-      <className>クラス名をここに記入</interfaceName>
+      <className>クラス名をここに記入</className>
       <method>
         <name>メソッド名を記入</name>
       </method>
