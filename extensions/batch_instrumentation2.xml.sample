@@ -3,7 +3,7 @@
   <instrumentation>
     <pointcut transactionStartPoint="true" ignoreTransaction="false">
       <nameTransaction/>
-      <interfaceName>org.springframework.batch.item.ItemProcessor</interfaceName>
+      <interfaceName>org.springframework.batch.infrastructure.item.ItemProcessor</interfaceName>
       <method>
         <name>process</name>
       </method>

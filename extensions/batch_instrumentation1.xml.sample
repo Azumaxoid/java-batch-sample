@@ -3,7 +3,7 @@
   <instrumentation>
     <pointcut transactionStartPoint="true" ignoreTransaction="false">
       <nameTransaction/>
-      <className>org.springframework.boot.autoconfigure.batch.JobLauncherApplicationRunner</className>
+      <className>org.springframework.boot.batch.autoconfigure.JobLauncherApplicationRunner</className>
       <method>
         <name>run</name>
       </method>
