@@ -65,13 +65,19 @@ public class BatchConfiguration {
 
 	@Bean
 	public Step step1(JobRepository jobRepository,
-			PlatformTransactionManager transactionManager, JdbcBatchItemWriter<Person> writer) {
+			PlatformTransactionManager transactionManager, JdbcBatchItemWriter<Person> writer,
+			JobCompletionNotificationListener listener) {
 		return new StepBuilder("step1", jobRepository)
 			.<Person, Person>chunk(10)
 			.transactionManager(transactionManager)
 			.reader(reader())
 			.processor(processor())
 			.writer(writer)
+			// Skip the records of a failing tenant and go on with the rest.
+			.faultTolerant()
+			.skip(TenantProcessingException.class)
+			.skipLimit(Long.MAX_VALUE)
+			.skipListener(listener)
 			.build();
 	}
 	// end::jobstep[]
