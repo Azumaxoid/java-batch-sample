@@ -24,5 +24,15 @@
         </parameters>
       </method>
     </pointcut>
+    <!-- 引数の tenantId を属性として収集する -->
+    <pointcut ignoreTransaction="false">
+      <className>com.example.batchprocessing.TenantService</className>
+      <method>
+        <name>resolveTenant</name>
+        <parameters>
+           <type attributeName="tenantId">java.lang.String</type>
+        </parameters>
+      </method>
+    </pointcut>
   </instrumentation>
 </extension>

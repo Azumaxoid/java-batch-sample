@@ -29,7 +29,7 @@ public class BatchConfiguration {
 			.name("personItemReader")
 			.resource(new ClassPathResource("sample-data.csv"))
 			.delimited()
-			.names(new String[]{"firstName", "lastName"})
+			.names(new String[]{"firstName", "lastName", "tenantId"})
 			.fieldSetMapper(new BeanWrapperFieldSetMapper<Person>() {{
 				setTargetType(Person.class);
 			}})
@@ -45,7 +45,7 @@ public class BatchConfiguration {
 	public JdbcBatchItemWriter<Person> writer(DataSource dataSource) {
 		return new JdbcBatchItemWriterBuilder<Person>()
 			.itemSqlParameterSourceProvider(new BeanPropertyItemSqlParameterSourceProvider<>())
-			.sql("INSERT INTO people (first_name, last_name) VALUES (:firstName, :lastName)")
+			.sql("INSERT INTO people (first_name, last_name, tenant_id) VALUES (:firstName, :lastName, :tenantId)")
 			.dataSource(dataSource)
 			.build();
 	}
